@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión de Materiales | Antares Digital</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <img src="../img/Antares Digital LOGO.jpg" alt="Logo Antares Digital">
+      <h1>Antares Digital</h1>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="../index.html">Inicio</a></li>
+        <li><a href="e-learning.html">E-Learning</a></li>
+        <li><a href="contenidos.html">Contenidos</a></li>
+        <li><a href="catalogo.html">Catálogo</a></li>
+        <li><a href="materiales.html" class="active">Materiales</a></li>
+        <li><a href="pedidos.html">Pedidos</a></li>
+        <li><a href="reservas.html">Reservas</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="gestion-materiales">
+    <h2>Gestión de Materiales</h2>
+    
+    <!-- Barra de Herramientas -->
+    <div class="herramientas-materiales">
+      <div class="buscador-materiales">
+        <input type="text" id="buscadorMateriales" placeholder="Buscar materiales...">
+        <button id="btnBuscarMaterial" class="btn">Buscar</button>
+      </div>
+      <div class="acciones-materiales">
+        <button id="btnNuevoMaterial" class="btn">➕ Nuevo Material</button>
+        <button id="btnGenerarInforme" class="btn secundario">📊 Generar Informe</button>
+        <button id="btnModoAdmin" class="btn">⚙️ Modo Administración</button>
+      </div>
+    </div>
+
+        <!-- Filtros Avanzados -->
+    <div class="filtros-avanzados">
+      <div class="filtros-header">
+        <h4>🔍 Filtros Avanzados</h4>
+        <button id="btnToggleFiltros" class="btn pequeno">Mostrar Filtros</button>
+      </div>
+      
+      <div class="filtros-contenido" id="filtrosContenido" style="display: none;">
+        <div class="filtros-grid">
+          <div class="filtro-grupo">
+            <label>Categoría</label>
+            <select id="filtroCategoria">
+              <option value="">Todas las categorías</option>
+              <option value="Eléctrico">Eléctrico</option>
+              <option value="Ferretería">Ferretería</option>
+              <option value="Pintura">Pintura</option>
+              <option value="Seguridad">Seguridad</option>
+              <option value="Fontanería">Fontanería</option>
+              <option value="Iluminación">Iluminación</option>
+              <option value="Construcción">Construcción</option>
+              <option value="Oficina">Oficina</option>
+              <option value="Químicos">Químicos</option>
+            </select>
+          </div>
+          
+          <div class="filtro-grupo">
+            <label>Estado de Stock</label>
+            <select id="filtroStock">
+              <option value="">Todo el stock</option>
+              <option value="bajo">Stock bajo</option>
+              <option value="critico">Stock crítico</option>
+              <option value="normal">Stock normal</option>
+              <option value="sin-stock">Sin stock</option>
+            </select>
+          </div>
+          
+          <div class="filtro-grupo">
+            <label>Ubicación</label>
+            <input type="text" id="filtroUbicacion" placeholder="Filtrar por ubicación...">
+          </div>
+          
+          <div class="filtro-grupo">
+            <label>Proveedor</label>
+            <input type="text" id="filtroProveedor" placeholder="Filtrar por proveedor...">
+          </div>
+          
+          <div class="filtro-grupo">
+            <label>Precio máximo</label>
+            <input type="number" id="filtroPrecioMax" placeholder="Precio máximo €" step="0.01" min="0">
+          </div>
+        </div>
+        
+        <div class="filtros-acciones">
+          <button id="btnAplicarFiltros" class="btn">Aplicar Filtros</button>
+          <button id="btnLimpiarFiltros" class="btn secundario">Limpiar Filtros</button>
+          <span id="contadorFiltros" class="contador-filtros"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabla de Materiales -->
+    <div class="tabla-materiales-container">
+      <table class="tabla-materiales" id="tablaMateriales">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Categoría</th>
+            <th>Stock</th>
+            <th>Ubicación</th>
+            <th>Precio</th>
+            <th>Estado</th>
+            <th class="acciones">Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="cuerpoTablaMateriales">
+          <!-- Los materiales se cargarán aquí dinámicamente -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Contador -->
+    <div class="contador-materiales">
+      <span id="totalMateriales">0</span> materiales en el inventario
+    </div>
+  </main>
+
+  <!-- Modal para Nuevo/Editar Material -->
+  <div id="modalMaterial" class="modal">
+    <div class="modal-contenido modal-grande">
+      <span class="cerrar">&times;</span>
+      <h3 id="tituloModalMaterial">Nuevo Material</h3>
+      <form id="formMaterial">
+        <div class="form-columnas">
+          <div class="columna">
+            <label>Nombre del Material *</label>
+            <input type="text" id="nombreMaterial" required>
+            
+            <label>Categoría *</label>
+            <select id="categoriaMaterial" required>
+              <option value="">Seleccionar categoría</option>
+              <option value="Eléctrico">Eléctrico</option>
+              <option value="Ferretería">Ferretería</option>
+              <option value="Pintura">Pintura</option>
+              <option value="Seguridad">Seguridad</option>
+              <option value="Fontanería">Fontanería</option>
+              <option value="Iluminación">Iluminación</option>
+              <option value="Construcción">Construcción</option>
+              <option value="Oficina">Oficina</option>
+              <option value="Químicos">Químicos</option>
+            </select>
+            
+            <label>Subcategoría</label>
+            <input type="text" id="subcategoriaMaterial">
+            
+            <label>Descripción técnica</label>
+            <textarea id="descripcionMaterial" rows="3"></textarea>
+          </div>
+          
+          <div class="columna">
+            <label>Unidad de medida *</label>
+            <input type="text" id="unidadMaterial" required>
+            
+            <label>Stock actual *</label>
+            <input type="number" id="stockMaterial" required min="0">
+            
+            <label>Stock mínimo *</label>
+            <input type="number" id="stockMinimoMaterial" required min="0">
+            
+            <label>Ubicación física *</label>
+            <input type="text" id="ubicacionMaterial" required>
+          </div>
+          
+          <div class="columna">
+            <label>Proveedor</label>
+            <input type="text" id="proveedorMaterial">
+            
+            <label>Precio unitario (€) *</label>
+            <input type="number" id="precioMaterial" required step="0.01" min="0">
+            
+            <label>Observaciones</label>
+            <textarea id="observacionesMaterial" rows="3"></textarea>
+          </div>
+        </div>
+        
+        <div class="form-acciones">
+          <button type="button" class="btn secundario" id="btnCancelarMaterial">Cancelar</button>
+          <button type="submit" class="btn" id="btnGuardarMaterial">Guardar Material</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Antares Digital | <a href="contacto.html">Contacto</a></p>
+  </footer>
+
+  <script src="../js/materiales.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</body>
+</html>

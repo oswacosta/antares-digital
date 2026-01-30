@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proceso de Compra | Antares Digital</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <img src="../img/Antares Digital LOGO.jpg" alt="Logo Antares Digital">
+    <h1>Antares Digital</h1>
+  </div>
+</header>
+
+<main class="pago">
+  <h2>Proceso de Compra</h2>
+  <p>Completa tu pedido en 3 sencillos pasos</p>
+
+  <!-- Barra de progreso -->
+  <div class="progreso">
+    <div class="paso completado">Información</div>
+    <div class="linea"></div>
+    <div class="paso activo">Pago</div>
+    <div class="linea"></div>
+    <div class="paso">Confirmación</div>
+  </div>
+
+  <!-- Contenedor principal -->
+  <div class="pago-contenedor">
+
+    <!-- Columna izquierda -->
+    <div class="metodo-pago">
+      <h3>Método de Pago</h3>
+      <p>Selecciona cómo quieres pagar</p>
+
+      <button class="btn-pago activo">Tarjeta de Crédito/Débito</button>
+      <button class="btn-pago">Transferencia Bancaria</button>
+      <button class="btn-pago">Paypal</button>
+
+      <form action="confirmacion.html" method="get" id="formPago">
+        <label>Número de Tarjeta</label>
+        <input type="text" placeholder="1234 5678 9012 3456" required>
+
+        <label>Fecha de Expiración</label>
+        <input type="text" placeholder="MM/AA" required>
+
+        <label>CVV</label>
+        <input type="text" placeholder="123" required>
+
+        <label>Nombre en la tarjeta</label>
+        <input type="text" placeholder="Nombre completo" required>
+
+        <div class="acciones-pago">
+          <a href="catalogo.html" class="btn secundario">← Atrás</a>
+          <button type="submit" class="btn">Confirmar pedido</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Columna derecha -->
+    <div class="resumen-pedido" id="resumenPedido">
+      <h3>Resumen del Pedido</h3>
+      <p>Cargando cursos seleccionados...</p>
+    </div>
+  </div>
+
+  <!-- Script de gestión -->
+  <script>
+    // === LIMPIEZA AUTOMÁTICA DE CURSOS ANTIGUOS ===
+    // (Se ejecuta antes de generar el resumen)
+    const cursosPrevios = JSON.parse(localStorage.getItem('cursosSeleccionados')) || [];
+    const antiguos = ["Excel Avanzado", "Ofimática", "Desarrollo web con ASP.Net y C#"];
+    if (cursosPrevios.some(curso => antiguos.includes(curso))) {
+      localStorage.removeItem('cursosSeleccionados');
+    }
+
+    // === GENERAR RESUMEN DEL PEDIDO ===
+    const resumen = document.getElementById('resumenPedido');
+    const cursos = JSON.parse(localStorage.getItem('cursosSeleccionados')) || [];
+
+    if (cursos.length === 0) {
+      resumen.innerHTML = `
+        <h3>Resumen del Pedido</h3>
+        <p>No has seleccionado ningún curso.</p>
+        <p><a href="catalogo.html" class="btn">Volver al catálogo</a></p>
+      `;
+    } else {
+      const total = cursos.length * 200;
+      resumen.innerHTML = `
+        <h3>Resumen del Pedido</h3>
+        ${cursos.map(c => `<p>${c} — 200€</p>`).join('')}
+        <hr>
+        <p><strong>Total:</strong> ${total}€</p>
+        <p>✔ Compra Segura<br>Tu pago está protegido con encriptación SSL</p>
+      `;
+    }
+
+    // === LIMPIAR DATOS AL CONFIRMAR ===
+    document.getElementById("formPago").addEventListener("submit", () => {
+      localStorage.setItem("totalCompra", cursos.length * 200);
+    });
+  </script>
+</main>
+
+
+
+</body>
+</html>

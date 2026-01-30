@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Confirmación de Pedido | Antares Digital</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <img src="../img/Antares Digital LOGO.jpg" alt="Logo Antares Digital">
+    <h1>Antares Digital</h1>
+  </div>
+</header>
+
+<main class="confirmacion">
+  <h2>Pedido confirmado con éxito</h2>
+
+  <!-- Barra de progreso -->
+  <div class="progreso">
+    <div class="paso completado">Información</div>
+    <div class="linea"></div>
+    <div class="paso completado">Pago</div>
+    <div class="linea"></div>
+    <div class="paso activo">Confirmación</div>
+  </div>
+
+  <div class="detalle-pedido" id="detallePedido">
+    <p>Cargando datos del pedido...</p>
+  </div>
+
+  <div class="acciones">
+    <a href="catalogo.html" class="btn secundario">← Volver al catálogo</a>
+    <a href="../index.html" class="btn">Inicio</a>
+    <a href="contacto.html" class="btn secundario">Contacto</a>
+  </div>
+
+      <!-- Descargar factura -->
+<div class="acciones">
+  <a href="catalogo.html" class="btn secundario">← Volver al catálogo</a>
+  <button id="btnDescargarFactura" class="btn">Descargar Factura PDF</button>
+  <a href="../index.html" class="btn">Inicio</a>
+  <a href="contacto.html" class="btn secundario">Contacto</a>
+</div>
+
+
+
+<script>
+  // === OBTENER DATOS DEL LOCALSTORAGE ===
+  const cursosFinal = JSON.parse(localStorage.getItem('cursosSeleccionados')) || [];
+  const totalCompra = localStorage.getItem('totalCompra') || 0;
+  const detalle = document.getElementById('detallePedido');
+
+  // Guardar los datos ANTES de limpiarlos, para el PDF
+  const datosParaPDF = {
+    cursos: [...cursosFinal],
+    total: totalCompra,
+    numeroPedido: "ANT-" + Math.floor(Math.random() * 900000 + 100000),
+    fecha: new Date().toLocaleDateString('es-ES')
+  };
+
+  if (cursosFinal.length > 0) {
+    detalle.innerHTML = `
+      <p><strong>Pedido #${datosParaPDF.numeroPedido}</strong></p>
+      <p>Realizado el ${datosParaPDF.fecha}</p>
+      <p>Compra realizada ✓</p>
+      <h3>Artículos del Pedido</h3>
+      ${cursosFinal.map(c => `<p>${c} — 200€</p>`).join('')}
+      <hr>
+      <p><strong>Total:</strong> ${totalCompra}€</p>
+      <p><em>Gracias por confiar en Antares Digital.</em></p>
+    `;
+
+    // Limpiamos los datos del pedido después de mostrar la confirmación
+    localStorage.removeItem('cursosSeleccionados');
+    localStorage.removeItem('totalCompra');
+  } else {
+    detalle.innerHTML = `
+      <p>No hay datos de pedido disponibles.</p>
+      <p><a href="catalogo.html" class="btn">Volver al catálogo</a></p>
+    `;
+  }
+
+  // === FUNCIÓN MEJORADA PARA GENERAR PDF ===
+  function generarFacturaPDF() {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+    
+    // Usar los datos guardados antes de limpiar el localStorage
+    const { cursos, total, numeroPedido, fecha } = datosParaPDF;
+
+    // Configuración del documento
+    doc.setFontSize(20);
+    doc.setTextColor(0, 0, 0);
+    doc.text('FACTURA', 105, 20, { align: 'center' });
+
+    // Información de la empresa
+    doc.setFontSize(12);
+    doc.text('Antares Digital', 20, 40);
+    doc.text('Factoría de contenidos SCORM', 20, 47);
+    doc.text('C/ Ejemplo, 123', 20, 54);
+    doc.text('28001 Madrid', 20, 61);
+    doc.text('info@antaresdigital.com', 20, 68);
+    doc.text('692 317 805', 20, 75);
+
+    // Información del pedido
+    doc.text(`Nº Pedido: ${numeroPedido}`, 140, 40);
+    doc.text(`Fecha: ${fecha}`, 140, 47);
+
+    // Línea separadora
+    doc.setDrawColor(0, 0, 0);
+    doc.line(20, 85, 190, 85);
+
+    // Detalles del pedido
+    doc.setFontSize(14);
+    doc.text('Detalles del Pedido', 20, 95);
+
+    doc.setFontSize(10);
+    let yPosition = 105;
+
+    // Cabecera de la tabla
+    doc.setFillColor(240, 240, 240);
+    doc.rect(20, yPosition, 170, 10, 'F');
+    doc.text('Curso', 25, yPosition + 7);
+    doc.text('Precio', 160, yPosition + 7, { align: 'right' });
+
+    yPosition += 15;
+
+    // Items del pedido - CORREGIDO: Mostrar los cursos reales
+    if (cursos.length > 0) {
+      cursos.forEach(curso => {
+        if (yPosition > 250) {
+          doc.addPage();
+          yPosition = 20;
+        }
+        
+        doc.text(curso, 25, yPosition);
+        doc.text('200€', 160, yPosition, { align: 'right' });
+        yPosition += 10;
+      });
+    } else {
+      doc.text('No hay cursos en el pedido', 25, yPosition);
+      yPosition += 10;
+    }
+
+    // Línea separadora antes del total
+    doc.line(20, yPosition + 5, 190, yPosition + 5);
+    yPosition += 15;
+
+    // Total - CORREGIDO: Mostrar el total real
+    doc.setFontSize(12);
+    doc.setFont(undefined, 'bold');
+    doc.text('TOTAL:', 130, yPosition);
+    doc.text(`${total}€`, 160, yPosition, { align: 'right' });
+
+    // Pie de página
+    yPosition += 20;
+    doc.setFont(undefined, 'normal');
+    doc.setFontSize(10);
+    doc.text('Gracias por confiar en Antares Digital', 105, yPosition, { align: 'center' });
+    yPosition += 7;
+    doc.text('Para cualquier consulta, contacte con nosotros en info@antaresdigital.com', 105, yPosition, { align: 'center' });
+
+    // Guardar el PDF
+    doc.save(`factura_${numeroPedido}.pdf`);
+  }
+
+  // Agregar evento al botón de descargar factura
+  document.addEventListener('DOMContentLoaded', function() {
+    const btnDescargarFactura = document.getElementById('btnDescargarFactura');
+    
+    if (btnDescargarFactura) {
+      btnDescargarFactura.addEventListener('click', generarFacturaPDF);
+    }
+  });
+</script>
+
+
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+</body>
+</html>

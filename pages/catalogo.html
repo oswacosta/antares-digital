@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Título de la Página | Antares Digital</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <img src="../img/Antares Digital LOGO.jpg" alt="Logo Antares Digital">
+      <h1>Antares Digital</h1>
+    </div>
+
+    <nav>
+  <ul>
+    <li><a href="../index.html">Inicio</a></li>
+    <li><a href="/pages/e-learning.html">E-Learning</a></li>
+    <li><a href="/pages/contenidos.html">Contenidos</a></li>
+    <li><a href="/pages/catalogo.html" class="active">Catálogo</a></li>
+    <li><a href="/pages/materiales.html">Materiales</a></li>
+    <li><a href="/pages/pedidos.html">Pedidos</a></li>
+    <li><a href="/pages/reservas.html">Reservas</a></li>
+    <li><a href="/pages/contacto.html">Contacto</a></li>
+  </ul>
+</nav>
+
+
+<div class="contador-pedido" id="contadorPedido" style="display: none;">
+  <span id="numeroCursos">0</span> cursos en pedido
+  <a href="pedidos.html" class="btn pequeno">Ver pedido</a>
+</div>
+
+  </header>
+
+ <section class="especialidades">
+  <h2>Especialidades Formativas</h2>
+  <p>Consulta las distintas áreas y cursos que ofrece Antares Digital.</p>
+
+
+<div class="buscador-cursos">
+  <input type="text" id="buscador" placeholder="Buscar curso por nombre...">
+  <button id="btnBuscar" class="btn">Buscar</button>
+  <button id="btnLimpiarBusqueda" class="btn secundario">Limpiar</button>
+</div>
+
+<div id="resultadosBusqueda" class="resultados-busqueda"></div>
+
+  <div class="acordeon">
+    <!-- 1️⃣ ACTIVIDADES Y TÉCNICAS GRÁFICAS ARTÍSTICAS -->
+    <div class="acordeon-item">
+      <button class="acordeon-titulo">Actividades y técnicas gráficas artísticas</button>
+      <div class="acordeon-contenido">
+        <ul>
+          <li>Reproducciones artísticas</li>
+          <li>Grabado y técnicas de estampación</li>
+          <li>Pintura decorativa</li>
+          <li>Dibujo artístico</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 2️⃣ DISEÑO GRÁFICO Y MULTIMEDIA -->
+    <div class="acordeon-item">
+      <button class="acordeon-titulo">Diseño gráfico y multimedia</button>
+      <div class="acordeon-contenido">
+        <ul>
+          <li>Diseño de productos gráficos</li>
+          <li>Producción editorial</li>
+          <li>Diseño web y multimedia</li>
+          <li>Animación 2D y 3D</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 3️⃣ EDICIÓN -->
+    <div class="acordeon-item">
+      <button class="acordeon-titulo">Edición</button>
+      <div class="acordeon-contenido">
+        <ul>
+          <li>Corrección de textos</li>
+          <li>Maquetación editorial</li>
+          <li>Gestión de contenidos editoriales</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 4️⃣ IMPRESIÓN -->
+    <div class="acordeon-item">
+      <button class="acordeon-titulo">Impresión</button>
+      <div class="acordeon-contenido">
+        <ul>
+          <li>Impresión offset</li>
+          <li>Preimpresión digital</li>
+          <li>Encuadernación y acabados</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 5️⃣ COMERCIO Y MARKETING -->
+    <div class="acordeon-item">
+      <button class="acordeon-titulo">Comercio y marketing</button>
+      <div class="acordeon-contenido">
+        <ul>
+          <li>Gestión comercial de ventas</li>
+          <li>Marketing digital</li>
+          <li>Atención al cliente</li>
+          <li>Comercio electrónico</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 6️⃣ INFORMÁTICA Y COMUNICACIONES -->
+    <div class="acordeon-item">
+      <button class="acordeon-titulo">Informática y comunicaciones</button>
+      <div class="acordeon-contenido">
+        <ul>
+          <li>Desarrollo de aplicaciones web</li>
+          <li>Administración de sistemas informáticos</li>
+          <li>Redes y seguridad informática</li>
+          <li>Ofimática avanzada</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 7️⃣ SANIDAD -->
+    <div class="acordeon-item">
+      <button class="acordeon-titulo">Sanidad</button>
+      <div class="acordeon-contenido">
+        <ul>
+          <li>Auxiliar de enfermería</li>
+          <li>Nutrición y dietética</li>
+          <li>Atención sociosanitaria</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 8️⃣ SERVICIOS SOCIOCULTURALES Y A LA COMUNIDAD -->
+    <div class="acordeon-item">
+      <button class="acordeon-titulo">Servicios socioculturales y a la comunidad</button>
+      <div class="acordeon-contenido">
+        <ul>
+          <li>Educación infantil</li>
+          <li>Integración social</li>
+          <li>Animación sociocultural</li>
+          <li>Formación para el empleo</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Modal de ficha de curso -->
+<div id="modalCurso" class="modal">
+  <div class="modal-contenido">
+    <span class="cerrar">&times;</span>
+    <img id="modalImagen" src="" alt="Imagen del curso" style="width:100%; max-height:200px; object-fit:cover; border-radius: 5px;">
+    
+    <h3 id="modalTitulo">Nombre del curso</h3>
+    <p id="modalDescripcion">Descripción del curso seleccionada...</p>
+    <p><strong>Precio:</strong> <span id="modalPrecio">200€</span></p>
+    <button id="btnAgregarPedido" class="btn">Añadir al pedido</button>
+  </div>
+</div>
+
+
+<!-- Modal de confirmación de pedido -->
+<div id="modalConfirmacion" class="modal">
+  <div class="modal-contenido">
+    <span class="cerrar-confirmacion">&times;</span>
+    <div class="confirmacion-icono">✓</div>
+    <h3 id="modalConfirmacionTitulo">Curso añadido al pedido</h3>
+    <p id="modalConfirmacionMensaje">El curso ha sido agregado correctamente a tu carrito de compras.</p>
+    <div class="confirmacion-acciones">
+      <button id="btnSeguirComprando" class="btn secundario">Seguir comprando</button>
+      <a href="pedidos.html" class="btn">Finalizar pedido</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const titulos = document.querySelectorAll(".acordeon-titulo");
+  titulos.forEach(titulo => {
+    titulo.addEventListener("click", () => {
+      titulo.classList.toggle("activo");
+      const contenido = titulo.nextElementSibling;
+      if (contenido.style.maxHeight) {
+        contenido.style.maxHeight = null;
+      } else {
+        contenido.style.maxHeight = contenido.scrollHeight + "px";
+      }
+    });
+  });
+</script>
+
+
+<script>
+document.getElementById('form-catalogo').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const seleccionados = Array.from(document.querySelectorAll('input[name="curso"]:checked')).map(c => c.value);
+  if (seleccionados.length === 0) {
+    alert('Por favor, selecciona al menos un curso.');
+    return;
+  }
+  localStorage.setItem('cursosSeleccionados', JSON.stringify(seleccionados));
+  window.location.href = 'pago.html';
+});
+</script>
+
+<script>
+// === FICHA MODAL DE CURSOS ===
+
+// 1️⃣ Información de los cursos 
+// En catalogo.html, reemplazar el objeto cursosInfo actual por este completo:
+const cursosInfo = {
+  "Reproducciones artísticas": {
+    descripcion: "Aprende las técnicas de reproducción manual y digital aplicadas a obras artísticas.",
+    duracion: "40 horas",
+    nivel: "Intermedio",
+    imagen: "/img/curso-reproducciones.jpg",
+    objetivos: ["Dominar técnicas de reproducción", "Aplicar métodos digitales", "Crear copias de calidad"],
+    precio: 200
+  },
+  "Grabado y técnicas de estampación": {
+    descripcion: "Curso práctico sobre grabado calcográfico, serigrafía y técnicas mixtas.",
+    duracion: "50 horas",
+    nivel: "Avanzado",
+    imagen: "/img/curso-grabado.jpg",
+    objetivos: ["Conocer técnicas de grabado", "Aplicar métodos de estampación", "Desarrollar proyectos personales"],
+    precio: 250
+  },
+  "Pintura decorativa": {
+    descripcion: "Desarrolla habilidades de pintura mural y decoración artística para espacios interiores y exteriores.",
+    duracion: "45 horas",
+    nivel: "Intermedio",
+    imagen: "/img/curso-pintura-decorativa.jpg",
+    objetivos: ["Aplicar técnicas de pintura decorativa", "Diseñar proyectos murales", "Seleccionar materiales adecuados"],
+    precio: 220
+  },
+  "Dibujo artístico": {
+    descripcion: "Dominio del trazo, la luz y la composición en el dibujo artístico tradicional y contemporáneo.",
+    duracion: "60 horas",
+    nivel: "Básico-Intermedio",
+    imagen: "/img/curso-dibujo-artistico.jpg",
+    objetivos: ["Desarrollar habilidades de observación", "Aplicar técnicas de sombreado", "Componer obras equilibradas"],
+    precio: 180
+  },
+  "Diseño de productos gráficos": {
+    descripcion: "Aprende a diseñar cartelería, logotipos y material publicitario con criterios profesionales.",
+    duracion: "55 horas",
+    nivel: "Intermedio",
+    imagen: "/img/curso-diseno-productos.jpg",
+    objetivos: ["Crear identidades visuales", "Diseñar para diferentes medios", "Aplicar principios de diseño"],
+    precio: 230
+  },
+  "Producción editorial": {
+    descripcion: "Gestión completa de publicaciones impresas y digitales desde la concepción hasta la distribución.",
+    duracion: "70 horas",
+    nivel: "Avanzado",
+    imagen: "/img/curso-produccion-editorial.jpg",
+    objetivos: ["Planificar proyectos editoriales", "Gestionar procesos de producción", "Coordinar equipos multidisciplinares"],
+    precio: 280
+  },
+  "Diseño web y multimedia": {
+    descripcion: "Crea interfaces interactivas con principios de usabilidad y diseño UX/UI para diferentes dispositivos.",
+    duracion: "80 horas",
+    nivel: "Intermedio-Avanzado",
+    imagen: "../img/curso-diseno-web.jpg",
+    objetivos: ["Diseñar interfaces responsivas", "Aplicar principios UX/UI", "Prototipar proyectos digitales"],
+    precio: 300
+  },
+  "Animación 2D y 3D": {
+    descripcion: "Diseño y animación de personajes y escenarios con software especializado para cine, TV y videojuegos.",
+    duracion: "90 horas",
+    nivel: "Avanzado",
+    imagen: "../img/curso-animacion.jpg",
+    objetivos: ["Crear animaciones 2D y 3D", "Dominar software de animación", "Desarrollar proyectos narrativos"],
+    precio: 350
+  },
+  "Corrección de textos": {
+    descripcion: "Normas de corrección y revisión profesional de textos editoriales con herramientas especializadas.",
+    duracion: "40 horas",
+    nivel: "Intermedio",
+    imagen: "../img/curso-correccion-textos.jpg",
+    objetivos: ["Aplicar normas ortográficas", "Revisar coherencia textual", "Utilizar herramientas de corrección"],
+    precio: 190
+  },
+  "Maquetación editorial": {
+    descripcion: "Diseña y maqueta revistas, libros y catálogos con herramientas profesionales de autoedición.",
+    duracion: "50 horas",
+    nivel: "Intermedio",
+    imagen: "../img/curso-maquetacion.jpg",
+    objetivos: ["Maquetar publicaciones complejas", "Aplicar retículas editoriales", "Preparar archivos para impresión"],
+    precio: 240
+  },
+  "Gestión de contenidos editoriales": {
+    descripcion: "Planificación y gestión estratégica de contenidos para medios digitales e impresos.",
+    duracion: "45 horas",
+    nivel: "Intermedio",
+    imagen: "../img/curso-gestion-contenidos.jpg",
+    objetivos: ["Planificar estrategias de contenido", "Gestionar calendarios editoriales", "Analizar métricas de engagement"],
+    precio: 220
+  },
+  "Impresión offset": {
+    descripcion: "Técnicas avanzadas de impresión offset para producciones de alta calidad y grandes tiradas.",
+    duracion: "60 horas",
+    nivel: "Avanzado",
+    imagen: "../img/curso-impresion-offset.jpg",
+    objetivos: ["Operar máquinas offset", "Controlar calidad de impresión", "Gestionar tintas y soportes"],
+    precio: 270
+  },
+  "Preimpresión digital": {
+    descripcion: "Preparación y optimización de archivos digitales para procesos de impresión profesional.",
+    duracion: "40 horas",
+    nivel: "Intermedio",
+    imagen: "../img/curso-preimpresion.jpg",
+    objetivos: ["Preparar archivos para impresión", "Gestionar perfiles de color", "Solucionar problemas técnicos"],
+    precio: 210
+  },
+  "Encuadernación y acabados": {
+    descripcion: "Técnicas tradicionales y modernas de encuadernación y procesos de acabado para publicaciones.",
+    duracion: "50 horas",
+    nivel: "Intermedio",
+    imagen: "../img/curso-encuadernacion.jpg",
+    objetivos: ["Aplicar técnicas de encuadernación", "Realizar acabados especiales", "Seleccionar materiales adecuados"],
+    precio: 230
+  },
+  "Gestión comercial de ventas": {
+    descripcion: "Estrategias de ventas, marketing y atención al cliente para optimizar resultados comerciales.",
+    duracion: "55 horas",
+    nivel: "Intermedio",
+    imagen: "../img/curso-gestion-comercial.jpg",
+    objetivos: ["Desarrollar estrategias comerciales", "Gestionar equipos de ventas", "Analizar métricas comerciales"],
+    precio: 250
+  },
+  "Marketing digital": {
+    descripcion: "Posicionamiento SEO, redes sociales, publicidad digital y análisis de datos para estrategias online.",
+    duracion: "70 horas",
+    nivel: "Intermedio-Avanzado",
+    imagen: "../img/curso-marketing-digital.jpg",
+    objetivos: ["Implementar campañas digitales", "Analizar datos de rendimiento", "Optimizar presencia online"],
+    precio: 290
+  },
+  "Atención al cliente": {
+    descripcion: "Técnicas de comunicación y resolución de conflictos para excelencia en servicio al cliente.",
+    duracion: "35 horas",
+    nivel: "Básico-Intermedio",
+    imagen: "../img/curso-atencion-cliente.jpg",
+    objetivos: ["Gestionar quejas y reclamaciones", "Mejorar comunicación con clientes", "Implementar protocolos de servicio"],
+    precio: 180
+  },
+  "Comercio electrónico": {
+    descripcion: "Creación y gestión de tiendas online, logística y estrategias de venta en entornos digitales.",
+    duracion: "60 horas",
+    nivel: "Intermedio",
+    imagen: "../img/curso-ecommerce.jpg",
+    objetivos: ["Configurar tiendas online", "Gestionar logística e-commerce", "Implementar estrategias de conversión"],
+    precio: 260
+  },
+  "Desarrollo de aplicaciones web": {
+    descripcion: "HTML, CSS, JavaScript y frameworks modernos para crear aplicaciones web responsive y funcionales.",
+    duracion: "100 horas",
+    nivel: "Avanzado",
+    imagen: "../img/curso-desarrollo-web.jpg",
+    objetivos: ["Desarrollar aplicaciones frontend", "Implementar bases de datos", "Gestionar proyectos web completos"],
+    precio: 400
+  },
+  "Administración de sistemas informáticos": {
+    descripcion: "Configura y mantiene servidores locales y en la nube, redes y sistemas operativos empresariales.",
+    duracion: "85 horas",
+    nivel: "Avanzado",
+    imagen: "../img/curso-administracion-sistemas.jpg",
+    objetivos: ["Configurar servidores", "Gestionar redes corporativas", "Implementar políticas de seguridad"],
+    precio: 350
+  },
+  "Redes y seguridad informática": {
+    descripcion: "Diseño, implementación y seguridad de redes corporativas y sistemas de protección de datos.",
+    duracion: "75 horas",
+    nivel: "Avanzado",
+    imagen: "../img/curso-redes-seguridad.jpg",
+    objetivos: ["Diseñar infraestructuras de red", "Implementar medidas de seguridad", "Gestionar incidentes de seguridad"],
+    precio: 320
+  },
+  "Ofimática avanzada": {
+    descripcion: "Dominio avanzado de suites ofimáticas para optimización de procesos administrativos y de gestión.",
+    duracion: "45 horas",
+    nivel: "Intermedio",
+    imagen: "../img/curso-ofimatica.jpg",
+    objetivos: ["Automatizar procesos ofimáticos", "Crear documentos complejos", "Gestionar bases de datos"],
+    precio: 200
+  },
+  "Auxiliar de enfermería": {
+    descripcion: "Cuidados básicos de enfermería, técnicas de higiene y apoyo en procedimientos sanitarios.",
+    duracion: "120 horas",
+    nivel: "Básico-Intermedio",
+    imagen: "../img/curso-auxiliar-enfermeria.jpg",
+    objetivos: ["Aplicar cuidados básicos", "Manejar material sanitario", "Colaborar en procedimientos clínicos"],
+    precio: 280
+  },
+  "Nutrición y dietética": {
+    descripcion: "Principios de nutrición, dietoterapia y planificación alimentaria para diferentes necesidades.",
+    duracion: "65 horas",
+    nivel: "Intermedio",
+    imagen: "../img/curso-nutricion.jpg",
+    objetivos: ["Elaborar planes nutricionales", "Evaluar estados nutricionales", "Aplicar dietoterapia"],
+    precio: 240
+  },
+  "Atención sociosanitaria": {
+    descripcion: "Atención integral a personas dependientes en instituciones y domicilios con enfoque humanizado.",
+    duracion: "80 horas",
+    nivel: "Intermedio",
+    imagen: "../img/curso-atencion-sociosanitaria.jpg",
+    objetivos: ["Proporcionar cuidados integrales", "Manejar situaciones de dependencia", "Trabajar en equipo multidisciplinar"],
+    precio: 260
+  },
+  "Educación infantil": {
+    descripcion: "Desarrollo de habilidades pedagógicas y emocionales para la educación en la primera infancia.",
+    duracion: "90 horas",
+    nivel: "Intermedio",
+    imagen: "../img/curso-educacion-infantil.jpg",
+    objetivos: ["Planificar actividades educativas", "Gestionar aulas infantiles", "Favorecer desarrollo integral"],
+    precio: 270
+  },
+  "Integración social": {
+    descripcion: "Estrategias de intervención para la inclusión social de colectivos en situación de vulnerabilidad.",
+    duracion: "70 hours",
+    nivel: "Intermedio",
+    imagen: "../img/curso-integracion-social.jpg",
+    objetivos: ["Diseñar proyectos de intervención", "Mediar en conflictos sociales", "Trabajar con colectivos diversos"],
+    precio: 230
+  },
+  "Animación sociocultural": {
+    descripcion: "Diseño y ejecución de actividades de ocio y tiempo libre para diferentes grupos y contextos.",
+    duracion: "55 horas",
+    nivel: "Intermedio",
+    imagen: "../img/curso-animacion-sociocultural.jpg",
+    objetivos: ["Planificar actividades socioculturales", "Dinamizar grupos", "Gestionar recursos comunitarios"],
+    precio: 210
+  },
+  "Formación para el empleo": {
+    descripcion: "Diseño e impartición de acciones formativas para la inserción y mejora laboral.",
+    duracion: "60 horas",
+    nivel: "Intermedio-Avanzado",
+    imagen: "../img/curso-formacion-empleo.jpg",
+    objetivos: ["Diseñar programas formativos", "Aplicar metodologías didácticas", "Evaluar competencias profesionales"],
+    precio: 250
+  }
+};
+
+
+
+// 2️⃣ Variables del modal
+const modal = document.getElementById("modalCurso");
+const modalTitulo = document.getElementById("modalTitulo");
+const modalDescripcion = document.getElementById("modalDescripcion");
+const cerrar = document.querySelector(".cerrar");
+const btnAgregar = document.getElementById("btnAgregarPedido");
+
+// 3️⃣ Abrir modal al hacer clic en cualquier curso
+// En catalogo.html, actualizar la función que abre el modal
+document.querySelectorAll(".acordeon-contenido li").forEach(item => {
+  item.addEventListener("click", () => {
+    const curso = item.textContent.trim();
+    const info = cursosInfo[curso];
+    
+    if (info) {
+      modalTitulo.textContent = curso;
+      modalDescripcion.innerHTML = `
+        <p><strong>Descripción:</strong> ${info.descripcion}</p>
+        <p><strong>Duración:</strong> ${info.duracion}</p>
+        <p><strong>Nivel:</strong> ${info.nivel}</p>
+        <p><strong>Objetivos:</strong></p>
+        <ul>
+          ${info.objetivos.map(obj => `<li>${obj}</li>`).join('')}
+        </ul>
+      `;
+      document.getElementById("modalPrecio").textContent = `${info.precio}€`;
+      
+      // Cargar imagen del curso
+      const modalImagen = document.getElementById("modalImagen");
+      modalImagen.src = info.imagen;
+      modalImagen.alt = `Imagen del curso ${curso}`;
+    } else {
+      modalTitulo.textContent = curso;
+      modalDescripcion.textContent = "Descripción pendiente de definir.";
+      document.getElementById("modalPrecio").textContent = "200€";
+    }
+    
+    modal.style.display = "flex";
+  });
+});
+
+// 4️⃣ Cerrar modal
+cerrar.onclick = () => modal.style.display = "none";
+window.onclick = e => { if (e.target === modal) modal.style.display = "none"; };
+
+// 5️⃣ Añadir al pedido (con modal personalizado)
+btnAgregar.addEventListener("click", () => {
+  const curso = modalTitulo.textContent;
+  let seleccionados = JSON.parse(localStorage.getItem("cursosSeleccionados")) || [];
+  
+  if (!seleccionados.includes(curso)) {
+    seleccionados.push(curso);
+    localStorage.setItem("cursosSeleccionados", JSON.stringify(seleccionados));
+    
+    // Mostrar modal personalizado en lugar de alert
+    mostrarModalConfirmacion(curso, "añadido");
+  } else {
+    // Mostrar modal de advertencia si ya está en el pedido
+    mostrarModalConfirmacion(curso, "ya_existe");
+  }
+  
+  // Cerrar modal del curso
+  modal.style.display = "none";
+});
+
+// 6️⃣ Función para mostrar modal de confirmación personalizado
+function mostrarModalConfirmacion(curso, tipo) {
+  const modalConfirmacion = document.getElementById("modalConfirmacion");
+  const titulo = document.getElementById("modalConfirmacionTitulo");
+  const mensaje = document.getElementById("modalConfirmacionMensaje");
+  
+  if (tipo === "añadido") {
+    titulo.textContent = "✓ Curso añadido al pedido";
+    mensaje.textContent = `"${curso}" ha sido agregado correctamente a tu carrito de compras.`;
+  } else {
+    titulo.textContent = "⚠ Curso ya en el pedido";
+    mensaje.textContent = `"${curso}" ya está en tu carrito de compras.`;
+  }
+  
+  modalConfirmacion.style.display = "flex";
+}
+
+// 7️⃣ Cerrar modal de confirmación
+document.querySelector(".cerrar-confirmacion").onclick = () => {
+  document.getElementById("modalConfirmacion").style.display = "none";
+};
+
+// Cerrar modal de confirmación al hacer clic fuera
+window.addEventListener('click', (e) => {
+  const modalConfirmacion = document.getElementById("modalConfirmacion");
+  if (e.target === modalConfirmacion) {
+    modalConfirmacion.style.display = "none";
+  }
+});
+
+// 8️⃣ Botón "Seguir comprando"
+document.getElementById("btnSeguirComprando").addEventListener("click", () => {
+  document.getElementById("modalConfirmacion").style.display = "none";
+});
+
+
+//  Funcionalidad de búsqueda de cursos
+document.addEventListener('DOMContentLoaded', function() {
+  const buscador = document.getElementById('buscador');
+  const btnBuscar = document.getElementById('btnBuscar');
+  const btnLimpiar = document.getElementById('btnLimpiarBusqueda');
+  const resultados = document.getElementById('resultadosBusqueda');
+  const acordeon = document.querySelector('.acordeon');
+  
+  function buscarCursos() {
+    const termino = buscador.value.toLowerCase().trim();
+    
+    if (termino === '') {
+      resultados.innerHTML = '';
+      acordeon.style.display = 'block';
+      return;
+    }
+    
+    // Ocultar acordeón original
+    acordeon.style.display = 'none';
+    
+    // Buscar en todos los cursos
+    let cursosEncontrados = [];
+    
+    document.querySelectorAll('.acordeon-contenido li').forEach(item => {
+      const nombreCurso = item.textContent.toLowerCase();
+      if (nombreCurso.includes(termino)) {
+        cursosEncontrados.push(item.textContent.trim());
+      }
+    });
+    
+    // Mostrar resultados
+    if (cursosEncontrados.length > 0) {
+      resultados.innerHTML = `
+        <h3>Resultados de búsqueda (${cursosEncontrados.length})</h3>
+        ${cursosEncontrados.map(curso => `
+          <div class="curso-resultado" data-curso="${curso}">
+            <h4>${curso}</h4>
+            <p>${cursosInfo[curso] ? cursosInfo[curso].descripcion : 'Descripción no disponible'}</p>
+          </div>
+        `).join('')}
+      `;
+      
+      // Agregar evento click a los resultados
+      document.querySelectorAll('.curso-resultado').forEach(item => {
+        item.addEventListener('click', function() {
+          const curso = this.getAttribute('data-curso');
+          // Abrir modal con el curso seleccionado
+          const info = cursosInfo[curso];
+          if (info) {
+            modalTitulo.textContent = curso;
+            modalDescripcion.innerHTML = `
+              <p><strong>Descripción:</strong> ${info.descripcion}</p>
+              <p><strong>Duración:</strong> ${info.duracion}</p>
+              <p><strong>Nivel:</strong> ${info.nivel}</p>
+              <p><strong>Objetivos:</strong></p>
+              <ul>
+                ${info.objetivos.map(obj => `<li>${obj}</li>`).join('')}
+              </ul>
+            `;
+            document.getElementById("modalPrecio").textContent = `${info.precio}€`;
+            
+            const modalImagen = document.getElementById("modalImagen");
+            modalImagen.src = info.imagen;
+            modalImagen.alt = `Imagen del curso ${curso}`;
+            
+            modal.style.display = "flex";
+          }
+        });
+      });
+    } else {
+      resultados.innerHTML = '<p>No se encontraron cursos que coincidan con tu búsqueda.</p>';
+    }
+  }
+  
+  function limpiarBusqueda() {
+    buscador.value = '';
+    resultados.innerHTML = '';
+    acordeon.style.display = 'block';
+  }
+  
+  btnBuscar.addEventListener('click', buscarCursos);
+  btnLimpiar.addEventListener('click', limpiarBusqueda);
+  
+  // Buscar al presionar Enter
+  buscador.addEventListener('keyup', function(e) {
+    if (e.key === 'Enter') {
+      buscarCursos();
+    }
+  });
+});
+
+</script>
+
+
+
+
+
+  <br>
+
+  <footer>
+    <p>&copy; 2025 Antares Digital | <a href="contacto.html">Contacto</a></p>
+  </footer>
+</body>
+</html>

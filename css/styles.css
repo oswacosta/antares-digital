@@ -1,0 +1,1171 @@
+/* =========================================================
+🌐 BASE GENERAL Y ELEMENTOS GLOBALES
+========================================================= */
+body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  margin: 0;
+  color: #333;
+  background-color: #fff;
+}
+
+/* 🎯 Botones globales */
+.btn {
+  background-color: #000;
+  color: #fff;
+  padding: 0.8rem 1.5rem;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+  display: inline-block;
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.btn:hover {
+  background-color: #0077ff;
+}
+
+/* ⚫ Botón secundario */
+.btn.secundario {
+  background-color: #666;
+  color: #fff;
+}
+
+.btn.secundario:hover {
+  background-color: #444;
+}
+
+/* =========================================================
+🧭 CABECERA Y NAVEGACIÓN
+========================================================= */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: #000;
+  color: #fff;
+  flex-wrap: wrap;
+}
+
+header .logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+header img {
+  height: 50px;
+}
+
+/* 🔗 Menú */
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav a.active,
+nav a:hover {
+  color: #0077ff;
+}
+
+/* =========================================================
+🏞️ HERO PRINCIPAL
+========================================================= */
+.hero {
+  position: relative;
+  background: url('../img/hero.jpg') center center/cover no-repeat;
+  color: white;
+  text-align: center;
+  padding: 1% 1%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 60vh;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.4);
+  z-index: 1;
+}
+
+.hero-texto {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  padding: 1rem;
+}
+
+.hero-texto h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.hero-texto p {
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+
+/* =========================================================
+💡 SERVICIOS
+========================================================= */
+.servicios {
+  text-align: center;
+  padding: 4rem 2rem;
+  background-color: #f8f8f8;
+}
+
+.servicios-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.servicio {
+  background-color: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  padding: 2rem;
+  max-width: 300px;
+  flex: 1 1 300px;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.servicio:hover {
+  transform: translateY(-5px);
+}
+
+
+
+/* =========================================================
+💳 PAGO Y PROCESO DE COMPRA
+========================================================= */
+.progreso {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 2rem auto;
+  flex-wrap: wrap;
+}
+
+.paso {
+  padding: 0.5rem 1rem;
+  border: 2px solid #000;
+  border-radius: 8px;
+  font-weight: bold;
+  background-color: #fff;
+}
+
+.paso.activo {
+  background-color: #000;
+  color: #fff;
+}
+
+.paso.completado {
+  background-color: #0077ff;
+  color: #fff;
+}
+
+.linea {
+  width: 50px;
+  height: 3px;
+  background-color: #000;
+}
+
+/* 💳 Bloques de pago */
+.pago {
+  text-align: center;
+  padding: 3rem 2rem;
+}
+
+.pago-contenedor {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 3rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.metodo-pago {
+  flex: 1 1 400px;
+  border: 2px solid #000;
+  padding: 2rem;
+  border-radius: 8px;
+  background-color: #fff;
+}
+
+.resumen-pedido {
+  flex: 0 1 300px;
+  border: 1px solid #000;
+  padding: 1.5rem;
+  border-radius: 8px;
+  background-color: #fff;
+  align-self: flex-start;
+}
+
+/* =========================================================
+✅ CONFIRMACIÓN DE PEDIDO
+========================================================= */
+.confirmacion {
+  text-align: center;
+  padding: 3rem 2rem;
+}
+
+.detalle-pedido {
+  margin: 2rem auto;
+  border: 1px solid #000;
+  max-width: 400px;
+  padding: 1rem;
+  border-radius: 8px;
+  background-color: #fff;
+}
+
+.acciones,
+.acciones-pago {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+
+/* =========================================================
+📩 CONTACTO
+========================================================= */
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  align-items: flex-start;
+  margin: 2rem auto;
+  max-width: 900px;
+}
+
+form label {
+  font-weight: bold;
+  display: block;
+  width: 100%;
+}
+
+form input,
+form textarea {
+  flex: 1 1 200px;
+  padding: 0.6rem;
+  border: 1px solid #aaa;
+  border-radius: 5px;
+  font-size: 1rem;
+}
+
+form textarea {
+  min-height: 100px;
+  resize: vertical;
+  align-self: flex-start;
+}
+
+/* =========================================================
+⚫ FOOTER
+========================================================= */
+footer {
+  background-color: #000;
+  color: #fff;
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.9rem;
+}
+
+/* =========================================================
+📱 MEDIA QUERIES (RESPONSIVE)
+========================================================= */
+
+/* Tablets (≤ 992px) */
+@media (max-width: 992px) {
+  header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  nav ul {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero-texto h2 {
+    font-size: 2rem;
+  }
+
+  .pago-contenedor {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .resumen-pedido {
+    max-width: 90%;
+  }
+
+  .tabla-catalogo {
+    font-size: 0.9rem;
+  }
+}
+
+/* Móviles (≤ 600px) */
+@media (max-width: 600px) {
+  .hero-texto h2 {
+    font-size: 1.8rem;
+  }
+
+  .hero-texto p {
+    font-size: 1rem;
+  }
+
+  .servicios-grid {
+    flex-direction: column;
+  }
+
+  .servicio {
+    max-width: 90%;
+  }
+
+  .tabla-catalogo th, .tabla-catalogo td {
+    padding: 0.4rem;
+  }
+
+  form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .progreso {
+    flex-direction: column;
+  }
+}
+
+/* =========================================================
+📚 CATÁLOGO
+========================================================= */
+.especialidades {
+  padding: 4rem 2rem;
+  background-color: #f8f8f8;
+  text-align: center;
+}
+
+.especialidades h2 {
+  margin-bottom: 1rem;
+  font-size: 2rem;
+  color: #000;
+}
+
+.especialidades p {
+  margin-bottom: 2rem;
+  color: #555;
+}
+
+.acordeon {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.acordeon-item {
+  border-bottom: 1px solid #ccc;
+}
+
+.acordeon-titulo {
+  background-color: #000;
+  color: #fff;
+  cursor: pointer;
+  padding: 1rem;
+  width: 100%;
+  text-align: left;
+  border: none;
+  outline: none;
+  font-size: 1.1rem;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+
+.acordeon-titulo:hover,
+.acordeon-titulo.activo {
+  background-color: #0077ff;
+}
+
+.acordeon-contenido {
+  background-color: #fff;
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.3s ease;
+  padding: 0 1rem;
+}
+
+.acordeon-contenido ul {
+  list-style: none;
+  padding: 1rem 0;
+  margin: 0;
+}
+
+.acordeon-contenido li {
+  padding: 0.3rem 0;
+  border-bottom: 1px solid #eee;
+}
+
+/* ----- MODAL DE CURSO ----- */
+.modal {
+  display: none; 
+  position: fixed; 
+  z-index: 999; 
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-contenido {
+  background-color: #fff;
+  margin: 5% auto;
+  padding: 2rem;
+  border-radius: 10px;
+  max-width: 500px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  position: relative;
+  text-align: center;
+}
+
+.modal-contenido h3 {
+  margin-top: 0;
+  color: #000;
+}
+
+.modal-contenido p {
+  margin: 1rem 0;
+}
+
+.modal .cerrar {
+  color: #000;
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.modal .cerrar:hover {
+  color: #0077ff;
+}
+
+
+
+.buscador-cursos {
+  margin: 2rem auto;
+  max-width: 600px;
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.buscador-cursos input {
+  flex: 1;
+  min-width: 250px;
+  padding: 0.8rem;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.resultados-busqueda {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.curso-resultado {
+  background: white;
+  margin: 1rem 0;
+  padding: 1rem;
+  border-radius: 5px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  cursor: pointer;
+}
+
+.curso-resultado:hover {
+  background: #f5f5f5;
+}
+
+/* =========================================================
+✅ MODAL DE CONFIRMACIÓN MEJORADO
+========================================================= */
+
+/* Icono de confirmación */
+.confirmacion-icono {
+  width: 60px;
+  height: 60px;
+  background-color: #0077ff;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: bold;
+  margin: 0 auto 1rem;
+}
+
+/* Contenido del modal de confirmación */
+.modal-contenido h3 {
+  color: #000;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.modal-contenido p {
+  text-align: center;
+  margin-bottom: 2rem;
+  color: #333;
+}
+
+/* Acciones del modal de confirmación */
+.confirmacion-acciones {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.confirmacion-acciones .btn {
+  min-width: 150px;
+  text-align: center;
+}
+
+/* Botón cerrar específico para confirmación */
+.cerrar-confirmacion {
+  color: #000;
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.cerrar-confirmacion:hover {
+  color: #0077ff;
+}
+
+/* Efecto de animación suave para el modal */
+.modal-contenido {
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================================
+🛒 CONTADOR DE PEDIDO
+========================================================= */
+.contador-pedido {
+  background: #000;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.9rem;
+  margin-left: auto;
+}
+
+.btn.pequeno {
+  padding: 0.3rem 0.8rem;
+  font-size: 0.8rem;
+  background: #0077ff;
+}
+
+.btn.pequeno:hover {
+  background: #0055cc;
+}
+
+/* =========================================================
+📦 GESTIÓN DE MATERIALES
+========================================================= */
+
+.gestion-materiales {
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Barra de herramientas */
+.herramientas-materiales {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.buscador-materiales {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.buscador-materiales input {
+  padding: 0.8rem;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  min-width: 300px;
+}
+
+.acciones-materiales {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Filtros */
+.filtros-materiales {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.filtros-materiales select {
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background: white;
+}
+
+/* Tabla de materiales */
+.tabla-materiales-container {
+  overflow-x: auto;
+  margin-bottom: 2rem;
+}
+
+.tabla-materiales {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.tabla-materiales th,
+.tabla-materiales td {
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+.tabla-materiales th {
+  background: #000;
+  color: white;
+  font-weight: bold;
+}
+
+.tabla-materiales th.acciones {
+  text-align: center;
+}
+
+.tabla-materiales tr:hover {
+  background: #f8f8f8;
+}
+
+/* Estados y clases especiales */
+.stock-bajo {
+  color: #ff4444;
+  font-weight: bold;
+}
+
+.estado.activo {
+  color: #00aa00;
+  font-weight: bold;
+}
+
+.estado.inactivo {
+  color: #ff4444;
+  font-weight: bold;
+}
+
+/* Botones de acción */
+.btn-icono {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  padding: 0.3rem;
+  margin: 0 0.2rem;
+}
+
+.btn-icono.editar:hover {
+  color: #0077ff;
+}
+
+.btn-icono.eliminar:hover {
+  color: #ff4444;
+}
+
+/* Modal grande para formularios */
+.modal-grande {
+  max-width: 900px;
+}
+
+.form-columnas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.form-columnas .columna {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-columnas label {
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+}
+
+.form-columnas input,
+.form-columnas select,
+.form-columnas textarea {
+  padding: 0.8rem;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  margin-bottom: 1rem;
+}
+
+.form-acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+/* Contador */
+.contador-materiales {
+  text-align: center;
+  padding: 1rem;
+  background: #f8f8f8;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .herramientas-materiales {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .buscador-materiales input {
+    min-width: auto;
+  }
+  
+  .form-columnas {
+    grid-template-columns: 1fr;
+  }
+  
+  .acciones-materiales {
+    justify-content: center;
+  }
+}
+
+/* Estilos para la columna de acciones */
+.tabla-materiales .acciones {
+  text-align: center;
+  width: 120px;
+}
+
+.btn-icono {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  padding: 0.3rem;
+  margin: 0 0.2rem;
+  transition: transform 0.2s;
+}
+
+.btn-icono:hover {
+  transform: scale(1.2);
+}
+
+.btn-icono.editar:hover {
+  color: #0077ff;
+}
+
+.btn-icono.eliminar:hover {
+  color: #ff4444;
+}
+
+/* Modal para formularios */
+.modal-grande {
+  max-width: 900px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.form-columnas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.form-columnas .columna {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-columnas label {
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+  color: #333;
+}
+
+.form-columnas input,
+.form-columnas select,
+.form-columnas textarea {
+  padding: 0.8rem;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+
+.form-columnas input:focus,
+.form-columnas select:focus,
+.form-columnas textarea:focus {
+  outline: none;
+  border-color: #0077ff;
+  box-shadow: 0 0 5px rgba(0, 119, 255, 0.3);
+}
+
+.form-acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #eee;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .form-columnas {
+    grid-template-columns: 1fr;
+  }
+  
+  .tabla-materiales .acciones {
+    width: 80px;
+  }
+}
+
+/* =========================================================
+📝 FORMULARIO DE MATERIALES - ESTILOS MEJORADOS
+========================================================= */
+
+.form-columnas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.form-columnas .columna {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-columnas label {
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+  color: #333;
+  font-size: 0.9rem;
+}
+
+.form-columnas input,
+.form-columnas select,
+.form-columnas textarea {
+  padding: 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Estilos específicos para diferentes tipos de campos */
+.form-columnas input[type="text"],
+.form-columnas input[type="number"] {
+  height: 40px;
+}
+
+.form-columnas select {
+  height: 40px;
+  background-color: white;
+}
+
+.form-columnas textarea {
+  resize: vertical;
+  min-height: 80px;
+  font-family: inherit;
+}
+
+.form-columnas input:focus,
+.form-columnas select:focus,
+.form-columnas textarea:focus {
+  outline: none;
+  border-color: #0077ff;
+  box-shadow: 0 0 5px rgba(0, 119, 255, 0.3);
+}
+
+/* Campos requeridos con indicador visual */
+.form-columnas label[for*="Material"]:after {
+  content: " *";
+  color: #ff4444;
+}
+
+/* Mejoras para el modal */
+.modal-grande {
+  max-width: 900px;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.form-acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #eee;
+  margin-top: 1rem;
+}
+
+/* Estilos para campos numéricos */
+.form-columnas input[type="number"] {
+  text-align: right;
+}
+
+/* Responsive para formularios */
+@media (max-width: 768px) {
+  .form-columnas {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .modal-grande {
+    max-width: 95%;
+    margin: 5% auto;
+  }
+}
+
+/* Estilo para campos deshabilitados o de solo lectura */
+.form-columnas input:read-only,
+.form-columnas select:disabled {
+  background-color: #f5f5f5;
+  color: #666;
+}
+
+/* Mejora visual para los placeholders */
+.form-columnas input::placeholder,
+.form-columnas textarea::placeholder {
+  color: #999;
+  font-style: italic;
+}
+
+/* Estilo para campos con errores (para futuras validaciones) */
+.form-columnas input.error,
+.form-columnas select.error,
+.form-columnas textarea.error {
+  border-color: #ff4444;
+  background-color: #fff5f5;
+}
+
+/* =========================================================
+🔍 FILTROS AVANZADOS
+========================================================= */
+
+.filtros-avanzados {
+  background: #f8f8f8;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 1rem;
+  margin: 1rem 0 2rem 0;
+}
+
+.filtros-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.filtros-header h4 {
+  margin: 0;
+  color: #333;
+}
+
+.filtros-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.filtro-grupo {
+  display: flex;
+  flex-direction: column;
+}
+
+.filtro-grupo label {
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.filtro-grupo input,
+.filtro-grupo select {
+  padding: 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 0.9rem;
+}
+
+.filtros-acciones {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.contador-filtros {
+  font-size: 0.9rem;
+  color: #666;
+  font-style: italic;
+}
+
+.btn.pequeno {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.8rem;
+}
+
+/* =========================================================
+📊 INFORMES PDF
+========================================================= */
+
+.modal-informe {
+  max-width: 500px;
+}
+
+.opciones-informe {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.opcion-informe {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.opcion-informe:hover {
+  background: #f8f8f8;
+  border-color: #0077ff;
+}
+
+.opcion-informe.activo {
+  background: #f0f8ff;
+  border-color: #0077ff;
+}
+
+.icono-informe {
+  font-size: 1.5rem;
+  width: 40px;
+  text-align: center;
+}
+
+.detalle-informe {
+  flex: 1;
+}
+
+.detalle-informe h5 {
+  margin: 0 0 0.3rem 0;
+  color: #333;
+}
+
+.detalle-informe p {
+  margin: 0;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+/* Estados de stock mejorados */
+.stock-bajo {
+  color: #ff8800;
+  font-weight: bold;
+}
+
+.stock-critico {
+  color: #ff4444;
+  font-weight: bold;
+  background: #fff5f5;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.sin-stock {
+  color: #999;
+  font-style: italic;
+}

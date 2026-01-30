@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Título de la Página | Antares Digital</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <img src="../img/Antares Digital LOGO.jpg" alt="Logo Antares Digital">
+      <h1>Antares Digital</h1>
+    </div>
+
+    <nav>
+  <ul>
+    <li><a href="../index.html" class="active">Inicio</a></li>
+    <li><a href="/pages/e-learning.html">E-Learning</a></li>
+    <li><a href="/pages/contenidos.html">Contenidos</a></li>
+    <li><a href="/pages/catalogo.html">Catálogo</a></li>
+    <li><a href="/pages/materiales.html">Materiales</a></li>
+    <li><a href="/pages/pedidos.html" class="active">Pedidos</a></li>
+    <li><a href="/pages/reservas.html">Reservas</a></li>
+    <li><a href="/pages/contacto.html">Contacto</a></li>
+  </ul>
+</nav>
+</nav>
+  </header>
+
+  <main class="pedidos">
+  <h2>Tramitación de Pedido</h2>
+
+  <!-- Barra de progreso -->
+  <div class="progreso">
+    <div class="paso activo">Información</div>
+    <div class="linea"></div>
+    <div class="paso">Pago</div>
+    <div class="linea"></div>
+    <div class="paso">Confirmación</div>
+  </div>
+
+  <form action="pago.html" method="get">
+    <label>Nombre:</label>
+    <input type="text" required>
+
+    <label>Apellidos:</label>
+    <input type="text" required>
+
+    <label>Correo electrónico:</label>
+    <input type="email" required>
+
+    <label>Dirección:</label>
+    <input type="text">
+
+    <button type="submit" class="btn">Continuar con el pago</button>
+  </form>
+</main>
+<br>
+
+  <footer>
+    <p>&copy; 2025 Antares Digital | <a href="contacto.html">Contacto</a></p>
+  </footer>
+</body>
+</html>
